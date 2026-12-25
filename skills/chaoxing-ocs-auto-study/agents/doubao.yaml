@@ -1,0 +1,7 @@
+interface:
+  display_name: "超星网课自动刷课"
+  short_description: "云电脑 Chrome + OCS 网课助手自动刷超星学习通网课与值守汇报"
+  default_prompt: "使用 $chaoxing-ocs-auto-study 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
