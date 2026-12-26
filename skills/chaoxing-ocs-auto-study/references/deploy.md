@@ -65,7 +65,7 @@ curl -s http://127.0.0.1:9222/json/version | head -3     # 应重新返回
    (async () => {
      await chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode: true});
      const infos = await chrome.developerPrivate.getExtensionsInfo();
-     const sc = infos.find(e => (e.name || '').toLowerCase().includes('scriptcat')
+     const sc = infos.find(e => /scriptcat|脚本猫/i.test(e.name || '')
                            || e.id === 'bfiojccklbchfiihbdbghdnmceiapeif');
      if (!sc) return JSON.stringify({ok:false, names: infos.map(e=>e.name)});
      await chrome.developerPrivate.updateExtensionConfiguration({extensionId: sc.id, userScriptsAccess: true});
@@ -73,7 +73,7 @@ curl -s http://127.0.0.1:9222/json/version | head -3     # 应重新返回
    })()
    ```
    **扩展 id 以这里返回的 `sc.id` 为准**（unpacked 扩展 id 取决于加载路径，不要写死）。
-   `(e.name || '')` 可能返回 `__MSG_scriptcat__` 这种 i18n key，所以用 `includes('scriptcat')` 或 `manifest.name` 匹配都行。
+   实测（2026-12-26）中文界面下 `getExtensionsInfo()` 的 `name` 是 **「脚本猫」**（不是 scriptcat），所以匹配条件必须带 `脚本猫`；匹配不到就先打印 `infos.map(e=>[e.id,e.name])` 人工挑。
 
 ## 4. 装 OCS 用户脚本
 
